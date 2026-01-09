@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import RootLayoutBase from "./layout-base";
+import { Suspense } from "react";
+import "antd/dist/reset.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -25,9 +27,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={` antialiased`}
       >
-        {children}
+        <Suspense fallback={<div>Loading...</div>}>
+          <RootLayoutBase>
+            {children}
+          </RootLayoutBase>
+        </Suspense>
       </body>
     </html>
   );
