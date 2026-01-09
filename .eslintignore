@@ -1,0 +1,16 @@
+# Ignore build outputs
+.next/
+out/
+dist/
+build/
+
+# Ignore dependencies
+node_modules/
+
+# Ignore config files
+*.config.js
+*.config.mjs
+
+# Ignore Node.js scripts (they use CommonJS require)
+scripts/
+
